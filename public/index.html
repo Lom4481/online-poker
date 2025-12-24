@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home Poker Club</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="hero__text">
+        <h1>Home Poker Club</h1>
+        <p>Invite your friends, pick your seats, and run a PokerNow-inspired table from any browser.</p>
+      </div>
+      <div class="hero__badges">
+        <div class="badge">
+          <span>Stage</span>
+          <strong id="stage-label">Waiting</strong>
+        </div>
+        <div class="badge">
+          <span>Players</span>
+          <strong id="player-count">0 / 10</strong>
+        </div>
+        <div class="badge">
+          <span>Last winner</span>
+          <strong id="last-winner">—</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="table-section">
+        <div class="poker-table">
+          <div class="table-center">
+            <div class="pot-label">Pot</div>
+            <div class="pot-amount" id="pot-total">0</div>
+            <div class="table-status" id="status-message">Waiting for players…</div>
+          </div>
+
+          <div class="community-cards" id="community-cards"></div>
+
+          <div class="seat seat-1" data-seat="1"></div>
+          <div class="seat seat-2" data-seat="2"></div>
+          <div class="seat seat-3" data-seat="3"></div>
+          <div class="seat seat-4" data-seat="4"></div>
+          <div class="seat seat-5" data-seat="5"></div>
+          <div class="seat seat-6" data-seat="6"></div>
+          <div class="seat seat-7" data-seat="7"></div>
+          <div class="seat seat-8" data-seat="8"></div>
+          <div class="seat seat-9" data-seat="9"></div>
+          <div class="seat seat-10" data-seat="10"></div>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="panel">
+          <div class="panel__header">
+            <h2>Seat manager</h2>
+            <p>Enter your name, then tap an open seat on the table to buy in.</p>
+          </div>
+          <form id="join-form" class="form">
+            <label>
+              <span>Name</span>
+              <input id="name" type="text" placeholder="Player name" maxlength="20" required />
+            </label>
+            <p class="form__note">We'll ask how many chips you want when you click a seat.</p>
+            <div class="form__row">
+              <button type="submit" id="join-btn">Update name</button>
+              <button type="button" id="leave-btn" class="secondary">Leave seat</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel__header">
+            <h2>Hand controls</h2>
+            <p>Anyone can start hands, act when it is their turn, and award the pot.</p>
+          </div>
+          <div class="control-grid">
+            <button id="start-hand-btn">Start / Pause</button>
+            <button id="reveal-btn" class="secondary">Reveal hole cards</button>
+          </div>
+          <div class="control-grid">
+            <button id="check-btn" class="ghost">Check</button>
+            <button id="call-btn" class="ghost">Call</button>
+            <button id="fold-btn" class="danger">Fold</button>
+          </div>
+          <div class="raise-controls">
+            <label>
+              <span>Bet / raise to</span>
+              <input id="bet-amount" type="number" min="50" step="50" placeholder="Min 50" />
+            </label>
+            <div class="raise-actions">
+              <button id="bet-btn">Bet / Raise</button>
+              <button id="all-in-btn" class="danger">All in</button>
+            </div>
+          </div>
+          <div class="raise-slider">
+            <label>
+              <span>Quick adjust</span>
+              <input id="bet-slider" type="range" min="50" max="1000" step="50" value="50" />
+            </label>
+          </div>
+          <div class="award-controls">
+            <label>
+              <span>Award pot to seat</span>
+              <select id="award-seat"></select>
+            </label>
+            <button id="award-btn" class="secondary">Award pot</button>
+          </div>
+        </section>
+
+        <section class="panel log-panel">
+          <div class="panel__header">
+            <h2>Action log</h2>
+            <p>Live feed of blinds, bets, folds, and winners.</p>
+          </div>
+          <ul id="action-log" class="log"></ul>
+        </section>
+
+        <section class="panel chat-panel">
+          <div class="panel__header">
+            <h2>Table chat</h2>
+            <p>Stay in sync with your crew.</p>
+          </div>
+          <ul id="chat-log" class="chat"></ul>
+          <form id="chat-form" class="chat-form">
+            <input id="chat-input" type="text" placeholder="Send a message" maxlength="160" autocomplete="off" />
+            <button type="submit">Send</button>
+          </form>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/client.js"></script>
+</body>
+</html>
